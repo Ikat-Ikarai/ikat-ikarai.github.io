@@ -1,34 +1,239 @@
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-body,
-html {
+body {
+    color: #effbff;
+    background-color: #151415;
     margin: 0;
+
+    cursor: none;
 }
 
-.bg-video {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -100;
-    background: no-repeat;
-    object-fit: cover;
-    overflow: hidden;
+/*cursor style*/
+
+.cursor {
+    --cursor_height: 2rem;
+    --cursor_width: 2rem;
+
+    position: fixed;
+
+    top: calc(var(--cursor_height) / -2);
+    left: calc(var(--cursor_width) / -2);
+    height: var(--cursor_height);
+    width: var(--cursor_width);
+
+    pointer-events: none;
+
+    transition:
+        transform 0.07s ease-out,
+        top 0.2s ease-out,
+        left 0.2s ease-out,
+        height 0.2s ease-out,
+        width 0.2s ease-out;
+
+    z-index: 100;
+
+    div {
+        position: absolute;
+
+        height: 0.5rem;
+        width: 0.5rem;
+
+        border-width: 0.2rem;
+        border-color: #ffd9f7;
+    }
+
+    div:nth-child(1) {
+        top: 0;
+        left: 0;
+
+        border-top-style: solid;
+        border-left-style: solid;
+    }
+
+    div:nth-child(2) {
+        top: 0;
+        right: 0;
+
+        border-top-style: solid;
+        border-right-style: solid;
+    }
+
+    div:nth-child(3) {
+        bottom: 0;
+        left: 0;
+
+        border-bottom-style: solid;
+        border-left-style: solid;
+    }
+
+    div:nth-child(4) {
+        bottom: 0;
+        right: 0;
+
+        border-bottom-style: solid;
+        border-right-style: solid;
+    }
 }
 
-.main-page {
-    margin: 3%;
-    padding-right: 0px;
-    height: 100%;
+.cursor_point {
+    position: fixed;
+
+    left: -2px;
+    top: -2px;
+    height: 4px;
+    width: 4px;
+
+    border-radius: 4px;
+
+    background-color: #ffd9f7;
+
+    pointer-events: none;
+
+    z-index: 100;
+}
+
+/*main*/
+
+/*front page style
+  z-index: 90-100*/
+
+.front_page {
+    height: 100vh;
     width: 100%;
-    color: aliceblue;
-    animation: fadeIn 1s ease-in-out;
+    backdrop-filter: blur(3rem);
+
+    align-content: center;
+    justify-content: center;
+}
+
+.page_container {
+    width: 70vw;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 8fr 2fr;
+    grid-template-rows: auto;
+}
+
+#page_title {
+    font-family: 'GeoSansLight', 'HarmonyOS Sans SC', Helvetica, sans-serif;
+
+    grid-column-start: 1;
+    grid-column-end: 4;
+    
+    z-index: 99;
+
+    span#_underlined {
+        border-bottom: 0.09rem solid #ffd9f7d9;
+    }
+}
+
+#page_content_main {
+    padding: 1rem;
+
+    border-width: 0.1rem;
+    border-color: #d9f7ff;
+    border-style: solid;
+    border-radius: 1.5rem 0rem;
+
+    grid-column-start: 1;
+    grid-column-end: 2;
+
+    display: grid;
+
+    grid-template-columns: 1, 1;
+    column-gap: 2rem;
+
+    pointer-events: none;
+
+    z-index: 95;
+
+    #pic {
+        align-self: center;
+        text-align: center;
+        min-width: 16vw;
+
+        grid-column-start: 1;
+        grid-column-end: 2;
+    }
+
+    #content {
+        grid-column-start: 2;
+        grid-column-end: 3;
+
+        display: grid;
+
+        grid-template-rows: 1fr 2.5rem;
+
+        #btn {
+            text-align: end;
+
+            button {
+                text-align: start;
+                height: 100%;
+                width: 100%;
+                max-width: 12rem;
+
+                padding-left: 1rem;
+                padding-right: 1rem;
+
+                border: 0rem solid;
+                border-bottom: 0.09rem solid #ffd9f77f;
+                border-radius: 0.5rem 0rem;
+
+                color: #effbff;
+                background-color: #ffd9f720;
+
+                font-family: 'Zen Dots';
+
+                pointer-events: auto;
+
+                cursor: none;
+            }
+        }
+
+        span {
+            margin: 0;
+            padding: 0;
+
+            font-family: 'Zen Dots', 'Ubuntu Mono', 'Consolas', monospace;
+            font-size: 0.7rem;
+
+            pointer-events: auto;
+
+            opacity: 0.9;
+        }
+
+        h1 {
+            margin-top: 0;
+            padding-left: 0.5rem;
+            max-width: 40vw;
+
+            line-height: 1.2;
+
+            overflow-wrap: break-word;
+
+            font-family: 'HarmonyOS Sans SC', sans-serif;
+
+            color: #8de7ff;
+        }
+    }
+}
+
+#page_content_addition {
+    margin: 0.5rem;
+    
+    opacity: 30%;
+
+    z-index: 90;
+    
+    p {
+        position: relative;
+        left: -4rem;
+        width: calc(100% + 4rem);
+        font-family: 'GeoSansLight';
+        font-size: 1rem;
+        overflow: hidden;
+        max-height: calc(round(50vh, 1.5rem) - 2px);
+    }
 }

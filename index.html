@@ -3,56 +3,130 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Ikarai no Page</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <script type="importmap">
-            {
-            "imports": {
-                "@material/web/": "https://esm.run/@material/web/"
-            }
-            }
-        </script>
-    <script type="module">
-        import '@material/web/all.js';
-        import { styles as typescaleStyles } from '@material/web/typography/md-typescale-styles.js';
-
-        document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
-    </script>
-    <link rel="stylesheet" href="style.css" type="text/css">
+    <title>Ikarai.Home</title>
+    <link rel="stylesheet" type="text/css" href="./style.css">
+    <script src="./script.js"></script>
 </head>
 
 <body>
-    <video class="bg-video" src="resources/bg-video.mp4" autoplay loop muted>
-        not available
-    </video>
-    <video class="bg-video" src="resources/bg-video.mp4" style="filter: blur(16px);" autoplay loop muted>
-        not available
-    </video>
-    <div class="main-page">Hello!</div>
+    <div class="cursor">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="cursor_point"></div>
 
-    <!-- HERE IS A GOOGLE OFFICIAL EXAMPLE FOR MATERIAL DESIGN
-    
-    <h1 class="md-typescale-display-medium">Hello Material!</h1>
-    <form>
-        <p class="md-typescale-body-medium">Check out these controls in a form!</p>
-        <md-checkbox></md-checkbox>
-        <div>
-            <md-radio name="group"></md-radio>
-            <md-radio name="group"></md-radio>
-            <md-radio name="group"></md-radio>
+    <div style="position: absolute; left: 3rem; top: 15rem;">
+        <svg width="20rem" height="20rem" style="position: absolute; left: -10rem; top: -10rem">
+            <circle cx="10rem" cy="10rem" r="10rem" fill="darkblue">
+        </svg>
+    </div>
+
+    <div class="front_page">
+        <div class="page_container">
+
+            <div id="page_title">
+                <h1><span id="_underlined">Welcome</span> <span id="_target">Back</span></h1>
+            </div>
+
+            <div id="page_content_main">
+                <div id="pic"><img src="./resources/icons/icon1.svg" /></div>
+                <div id="content">
+                    <div>
+                    <div>
+                        <span id="_target">- NAME -</span>
+                        <h1>Ikarai</h1>
+                    </div>
+                    <div>
+                        <span id="_target">- FAVE -</span>
+                        <h1>Music · Game · Anima&shy;tion</h1>
+                    </div>
+                    </div>
+                    <div id="btn">
+                        <button name="Learn More" type="submit">More</button>
+                    </div>
+                </div>
+            </div>
+            <div id="page_content_addition">
+                <p id="_target">
+                    The celestial sphere drifts faintly; the vast void stretches boundless. Fading stars sink into ashes; all phenomena return to desolation. <br />
+                    A solitary sphere hangs in silence; floating radiance fades away. Cloud traces vanish; the six
+                    directions lie desolate and cold. <br />
+                    The clear heavens are desolate; the sphere’s shadow flutters in the void. Transient life leaves no
+                    trace; worldly thoughts are all forgotten. <br />
+                    The primordial chaos sinks into obscurity; form and colour are both concealed. The Milky Way returns
+                    to stillness; all transformations merge into the vastness.
+                </p>
+                <!--环序微离，太虚泱茫。残星沉烬，百象归荒。/孤环悬寂，浮曜销亡。云痕消泯，六合空凉。/清霄寥寞，环影虚扬。浮生无迹，尘念皆忘。/鸿蒙沉杳，形色俱藏。星河归寂，万化归茫。-->
+            </div>
         </div>
-        <md-outlined-text-field label="Favorite color" value="Purple"></md-outlined-text-field>
-        <md-outlined-button type="reset">Reset</md-outlined-button>
-    </form>
-    <style>
-        form {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 16px;
-        }
-    </style>
-    -->
+    </div>
+    <div>1231231233</div>
 </body>
+<script>
+    const cursor = {
+        container: document.querySelector(".cursor"),
+        current_target: null,
+        init() {
+            window.addEventListener("mousemove", this.move.bind(this));
+            this.auto_attaching();
+        },
+        move(e) {
+            let cursorX = e.clientX;
+            let cursorY = e.clientY;
+            if (this.current_target) {
+                const rect = this.current_target.getBoundingClientRect();
+                const targetX = rect.left + rect.width / 2;
+                const targetY = rect.top + rect.height / 2;
+                cursorX = targetX + (cursorX - targetX) * 0.1;
+                cursorY = targetY + (cursorY - targetY) * 0.1;
+            }
+            this.container.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
+        },
+        auto_attaching() {
+            [...document.querySelectorAll("button")].forEach(ele => {
+                ele.onmouseenter = () => {
+                    this.current_target = ele;
+                    const rect = ele.getBoundingClientRect();
+                    this.container.style.setProperty("--cursor_height", rect.height + 8 + "px");
+                    this.container.style.setProperty("--cursor_width", rect.width + 8 + "px");
+                };
+                ele.onmouseleave = () => {
+                    this.current_target = null;
+                    this.container.style.setProperty("--cursor_height", "2rem");
+                    this.container.style.setProperty("--cursor_width", "2rem");
+                }
+            });
+            [...document.querySelectorAll("#_target")].forEach(ele => {
+                ele.onmouseenter = () => {
+                    this.current_target = ele;
+                    const rect = ele.getBoundingClientRect();
+                    this.container.style.setProperty("--cursor_height", rect.height + 8 + "px");
+                    this.container.style.setProperty("--cursor_width", rect.width + 8 + "px");
+                };
+                ele.onmouseleave = () => {
+                    this.current_target = null;
+                    this.container.style.setProperty("--cursor_height", "2rem");
+                    this.container.style.setProperty("--cursor_width", "2rem");
+                }
+            })
+        },
+    };
+    cursor.init();
+
+    const cursor_point = {
+        container: document.querySelector(".cursor_point"),
+        init() {
+            window.addEventListener("mousemove", this.move.bind(this));
+        },
+        move(e) {
+            let cursorX = e.clientX;
+            let cursorY = e.clientY;
+            this.container.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
+        }
+    };
+    cursor_point.init();
+</script>
 
 </html>

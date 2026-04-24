@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_1" data-name="图层 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <g fill="#d9f7ff">
+    <polygon points="80 30 95 45 110 30 80 0 50 30 65 45 80 30"/>
+    <polygon points="115 65 130 80 115 95 130 110 160 80 130 50 115 65"/>
+    <polygon points="80 130 65 115 50 130 80 160 110 130 95 115 80 130"/>
+    <polygon points="45 95 30 80 45 65 30 50 0 80 30 110 45 95"/>
+  </g>
+  <rect x="65.86" y="65.86" width="28.28" height="28.28" transform="translate(-33.14 80) rotate(-45)" fill="#ffd9f7" />
+</svg>
