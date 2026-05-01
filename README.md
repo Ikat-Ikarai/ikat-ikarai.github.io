@@ -1,1 +1,1 @@
-# teko-ikarai.github.io
+# ikat-ikarai.github.io
