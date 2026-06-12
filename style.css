@@ -74,20 +74,29 @@ body {
 }
 
 .cursor_point {
+    --point_height: 4px;
+    --point_width: 4px;
+
     position: fixed;
 
-    left: -2px;
-    top: -2px;
-    height: 4px;
-    width: 4px;
-
+    top: calc(var(--point_height) / -2);
+    left: calc(var(--point_width) / -2);
+    height: var(--point_height);
+    width: var(--point_width);
+    
     border-radius: 4px;
-
+    
     background-color: #ffd9f7;
-
+    
     pointer-events: none;
-
+    
     z-index: 100;
+    
+    transition:
+        top 0.2s ease-out,
+        left 0.2s ease-out,
+        height 0.2s ease-out,
+        width 0.2s ease-out;
 }
 
 /*main*/
