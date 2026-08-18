@@ -17,17 +17,23 @@
     </div>
     <div class="cursor_point"></div>
 
-    <div style="position: absolute; left: 3rem; top: 15rem;">
+    <div style="position: fixed; left: 4rem; top: 16rem; z-index: -1;">
         <svg width="20rem" height="20rem" style="position: absolute; left: -10rem; top: -10rem">
             <circle cx="10rem" cy="10rem" r="10rem" fill="darkblue">
         </svg>
     </div>
 
-    <div class="front_page">
-        <div class="page_container">
+    <div style="position: fixed; right: 2rem; bottom: 8rem; z-index: -1;">
+        <svg width="16rem" height="16rem" style="position: absolute; left: -8rem; top: -8rem">
+            <circle cx="8rem" cy="8rem" r="8rem" fill="darkred">
+        </svg>
+    </div>
 
-            <div id="page_title">
-                <h1><span id="_underlined">Welcome</span> <span class="_target">Back</span></h1>
+    <div class="front_page">
+        <div class="page_container" id="front_page_container">
+
+            <div id="page_title" style="grid-column-start: 1; grid-column-end: 4;">
+                <h1><span class="_underlined">Welcome</span> <span class="_target">Back</span></h1>
             </div>
 
             <div id="page_content_main">
@@ -35,15 +41,15 @@
                 <div id="content">
                     <div>
                         <div>
-                            <span class="_target">- NAME -</span>
+                            <span>- NAME -</span>
                             <h1>Ikarai</h1>
                         </div>
                         <div>
-                            <span class="_target">- FAVE -</span>
+                            <span>- FAVE -</span>
                             <h1>Music · Game · Anima&shy;tion</h1>
                         </div>
                     </div>
-                    <div id="btn">
+                    <div class="btn">
                         <button name="Learn More" type="submit">More</button>
                     </div>
                 </div>
@@ -59,12 +65,43 @@
                     The primordial chaos sinks into obscurity; form and colour are both concealed. The Milky Way returns
                     to stillness; all transformations merge into the vastness.
                 </p>
-                <!--环序微离，太虚泱茫。残星沉烬，百象归荒。/孤环悬寂，浮曜销亡。云痕消泯，六合空凉。/清霄寥寞，环影虚扬。浮生无迹，尘念皆忘。/鸿蒙沉杳，形色俱藏。星河归寂，万化归茫。-->
             </div>
         </div>
     </div>
-    <div>1231231233</div>
+
+    <hr />
+
+    <div class="page_container">
+        <div id="page_title">
+            <h1><span class="_underlined">My</span> <span class="_target">Projects</span></h1>
+        </div>
+
+        <div id="project_row">
+            <div class="project_card">
+                <div>
+                    <h3>Arcory</h3>
+                    <p>
+                        A simple project for Arcaea, one of my most favourite game
+                    </p>
+                </div>
+                
+                <div class="btn">
+                    <button name="Go for check" type="submit">Go</button>
+                </div>
+            </div>
+
+            <div class="project_card">
+                <h3>Arcory</h3>
+            </div>
+
+            <div class="project_card">
+                <h3>More is Coming Soon…</h3>
+            </div>
+        </div>
+    </div>
+
 </body>
+
 <script>
     const cursorContainer = document.querySelector(".cursor");
     const pointContainer = document.querySelector(".cursor_point");

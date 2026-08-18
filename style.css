@@ -83,15 +83,15 @@ body {
     left: calc(var(--point_width) / -2);
     height: var(--point_height);
     width: var(--point_width);
-    
+
     border-radius: 4px;
-    
+
     background-color: #ffd9f7;
-    
+
     pointer-events: none;
-    
+
     z-index: 100;
-    
+
     transition:
         top 0.2s ease-out,
         left 0.2s ease-out,
@@ -103,6 +103,40 @@ body {
 
 /*front page style
   z-index: 90-100*/
+
+hr {
+    margin-top: 0;
+    margin-bottom: 0;
+    width: 80vw;
+}
+
+.btn {
+    text-align: end;
+
+    button {
+        text-align: start;
+        height: 100%;
+        min-height: 2.5rem;
+        width: 100%;
+
+        padding-left: 1rem;
+        padding-right: 1rem;
+
+        border: 0rem solid;
+        border-bottom: 0.09rem solid #ffd9f77f;
+        border-radius: 0.5rem 0rem;
+        corner-shape: bevel;
+
+        color: #effbff;
+        background-color: #ffd9f720;
+
+        font-family: 'Zen Dots';
+
+        pointer-events: auto;
+
+        cursor: none;
+    }
+}
 
 .front_page {
     height: 100vh;
@@ -117,7 +151,9 @@ body {
     width: 70vw;
 
     margin: auto;
+}
 
+#front_page_container {
     display: grid;
 
     grid-template-columns: 8fr 2fr;
@@ -127,12 +163,9 @@ body {
 #page_title {
     font-family: 'GeoSansLight', 'HarmonyOS Sans SC', Helvetica, sans-serif;
 
-    grid-column-start: 1;
-    grid-column-end: 4;
-    
     z-index: 99;
 
-    span#_underlined {
+    ._underlined {
         border-bottom: 0.09rem solid #ffd9f7d9;
     }
 }
@@ -144,6 +177,7 @@ body {
     border-color: #d9f7ff;
     border-style: solid;
     border-radius: 1.5rem 0rem;
+    corner-shape: bevel;
 
     grid-column-start: 1;
     grid-column-end: 2;
@@ -174,33 +208,6 @@ body {
 
         grid-template-rows: 1fr 2.5rem;
 
-        #btn {
-            text-align: end;
-
-            button {
-                text-align: start;
-                height: 100%;
-                width: 100%;
-                max-width: 12rem;
-
-                padding-left: 1rem;
-                padding-right: 1rem;
-
-                border: 0rem solid;
-                border-bottom: 0.09rem solid #ffd9f77f;
-                border-radius: 0.5rem 0rem;
-
-                color: #effbff;
-                background-color: #ffd9f720;
-
-                font-family: 'Zen Dots';
-
-                pointer-events: auto;
-
-                cursor: none;
-            }
-        }
-
         span {
             margin: 0;
             padding: 0;
@@ -222,20 +229,24 @@ body {
 
             overflow-wrap: break-word;
 
-            font-family: 'HarmonyOS Sans SC', sans-serif;
+            font-family: 'Zen Dots', 'HarmonyOS Sans SC', Helvetica, sans-serif;
 
             color: #8de7ff;
+        }
+
+        .btn button {
+            max-width: 12rem;
         }
     }
 }
 
 #page_content_addition {
     margin: 0.5rem;
-    
+
     opacity: 30%;
 
     z-index: 90;
-    
+
     p {
         position: relative;
         left: -4rem;
@@ -244,5 +255,58 @@ body {
         font-size: 1rem;
         overflow: hidden;
         max-height: calc(round(50vh, 1.5rem) - 2px);
+    }
+}
+
+#project_row {
+    margin-bottom: 4rem;
+
+    display: flex;
+    overflow-x: scroll;
+
+    scrollbar-width: none;
+
+    border-width: 0;
+    border-left-width: 0.1rem;
+    border-right-width: 0.1rem;
+    border-color: #d9f7ff;
+    border-style: solid;
+    border-radius: 2rem 1rem;
+    corner-shape: bevel;
+}
+
+.project_card {
+    height: 16rem;
+    width: 12rem;
+
+    backdrop-filter: blur(1rem);
+
+    padding: 1rem;
+
+    margin: 1rem;
+
+    flex: none;
+
+    display: grid;
+    grid-template-rows: 1fr 2.5rem;
+
+    border-width: 0.1rem;
+    border-color: #d9f7ff;
+    border-style: solid;
+    border-radius: 1.5rem 0rem;
+    corner-shape: bevel;
+
+    h3 {
+        font-family: 'Zen Dots', 'Ubuntu Mono', 'Consolas', monospace;
+    }
+
+    p {
+        font-family: 'GeoSansLight', 'HarmonyOS Sans SC', Helvetica, sans-serif;
+    }
+
+    .btn{
+        button {
+            max-width: 8rem;
+        }
     }
 }
