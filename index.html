@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 
 <head>
     <meta charset="utf-8">
@@ -17,88 +17,58 @@
     </div>
     <div class="cursor_point"></div>
 
-    <div style="position: fixed; left: 4rem; top: 16rem; z-index: -1;">
-        <svg width="20rem" height="20rem" style="position: absolute; left: -10rem; top: -10rem">
-            <circle cx="10rem" cy="10rem" r="10rem" fill="darkblue">
-        </svg>
-    </div>
+    <div class="background"></div>
 
-    <div style="position: fixed; right: 2rem; bottom: 8rem; z-index: -1;">
-        <svg width="16rem" height="16rem" style="position: absolute; left: -8rem; top: -8rem">
-            <circle cx="8rem" cy="8rem" r="8rem" fill="darkred">
-        </svg>
-    </div>
-
-    <div class="front_page">
-        <div class="page_container" id="front_page_container">
-
-            <div id="page_title" style="grid-column-start: 1; grid-column-end: 4;">
-                <h1><span class="_underlined">Welcome</span> <span class="_target">Back</span></h1>
+    <div class="content">
+        <div class="box">
+            <h1>
+                <span class="underline">Welcome</span> 
+                Back,
+                <span class="_target">Ikarai</span>
+            </h1>
+        </div>
+        <div class="outline_box" id="basic_info">
+            <div>
+                <img src="./resources/icons/icon1.svg" />
             </div>
-
-            <div id="page_content_main">
-                <div id="pic"><img src="./resources/icons/icon1.svg" /></div>
-                <div id="content">
-                    <div>
-                        <div>
-                            <span>- NAME -</span>
-                            <h1>Ikarai</h1>
-                        </div>
-                        <div>
-                            <span>- FAVE -</span>
-                            <h1>Music · Game · Anima&shy;tion</h1>
-                        </div>
-                    </div>
-                    <div class="btn">
-                        <button name="Learn More" type="submit">More</button>
-                    </div>
+            <div>
+                <span class="label">- NAME -</span>
+                <h1 is="hover-title" target="澪野">Ikarai</h1>
+                <span class="label">- FAVE -</span>
+                <h1>etc</h1>
+                <p>preference,automatic,etc</p>
+            </div>
+            <button>More</button>
+        </div>
+        <hr />
+        <div class="box">
+            <h1>My Projects</h1>
+        </div>
+        <div class="quote_box">
+            <div class="outline_box project_card">
+                <div>
+                    <p><span class="label">- NAME -</span></p>
+                    <h1>Arcory</h1>
+                    <span class="label">- SITE -</span>
+                    <button>GO FOR IT</button>
                 </div>
             </div>
-            <div id="page_content_addition">
-                <p class="_target">
-                    The celestial sphere drifts faintly; the vast void stretches boundless. Fading stars sink into
-                    ashes; all phenomena return to desolation. <br />
-                    A solitary sphere hangs in silence; floating radiance fades away. Cloud traces vanish; the six
-                    directions lie desolate and cold. <br />
-                    The clear heavens are desolate; the sphere’s shadow flutters in the void. Transient life leaves no
-                    trace; worldly thoughts are all forgotten. <br />
-                    The primordial chaos sinks into obscurity; form and colour are both concealed. The Milky Way returns
-                    to stillness; all transformations merge into the vastness.
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <hr />
-
-    <div class="page_container">
-        <div id="page_title">
-            <h1><span class="_underlined">My</span> <span class="_target">Projects</span></h1>
-        </div>
-
-        <div id="project_row">
-            <div class="project_card">
+            <div class="outline_box project_card">
                 <div>
-                    <h3>Arcory</h3>
-                    <p>
-                        A simple project for Arcaea, one of my most favourite game
-                    </p>
+                    <p><span class="label">- future -</span></p>
+                    <h1 is="hover-title" target="画大饼">More is Comming Soon...</h1>
                 </div>
                 
-                <div class="btn">
-                    <button name="Go for check" type="submit">Go</button>
-                </div>
+                <button>My Github</button>
             </div>
-
-            <div class="project_card">
-                <h3>Arcory</h3>
-            </div>
-
-            <div class="project_card">
-                <h3>More is Coming Soon…</h3>
+            <div class="outline_box project_card">
+                <p>占位卡片</p>
             </div>
         </div>
     </div>
+
+    <div class="foreground"></div>
+    
 
 </body>
 
@@ -107,7 +77,7 @@
     const pointContainer = document.querySelector(".cursor_point");
     let currentTarget = null;
 
-    // 外层大光标移动
+    // 外层光标移动
     function cursorMove(e) {
         let x = e.clientX;
         let y = e.clientY;
@@ -126,26 +96,27 @@
         pointContainer.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
     }
 
-    // 统一处理移入
+    // 移入标记元素处理
     function onEnter(ele) {
         currentTarget = ele;
         const rect = ele.getBoundingClientRect();
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
-        cursorContainer.style.setProperty("--cursor_height", rect.height + 8 + "px");
-        cursorContainer.style.setProperty("--cursor_width", rect.width + 8 + "px");
+        cursorContainer.style.setProperty("--cursor-height", `${rect.height + 0.3 * rem}px`);
+        cursorContainer.style.setProperty("--cursor-width", `${rect.width + 0.3 * rem}px`);
 
-        pointContainer.style.setProperty("--point_height", "1.5rem");
-        pointContainer.style.setProperty("--point_width", "2px");
+        pointContainer.style.setProperty("--point-height", "1.5rem");
+        pointContainer.style.setProperty("--point-width", "2px");
     }
 
     function onLeave() {
         currentTarget = null;
 
-        cursorContainer.style.setProperty("--cursor_height", "2rem");
-        cursorContainer.style.setProperty("--cursor_width", "2rem");
+        cursorContainer.style.setProperty("--cursor-height", "2rem");
+        cursorContainer.style.setProperty("--cursor-width", "2rem");
 
-        pointContainer.style.setProperty("--point_height", "4px");
-        pointContainer.style.setProperty("--point_width", "4px");
+        pointContainer.style.setProperty("--point-height", "4px");
+        pointContainer.style.setProperty("--point-width", "4px");
     }
 
     window.addEventListener("mousemove", cursorMove);
