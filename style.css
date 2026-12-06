@@ -243,7 +243,7 @@ hr {
     align-items: start;
     gap: 1rem;
 
-    @media (max-width: 500px) {
+    @media (max-width: 980px) {
         grid-template-areas: 
             "logo"
             "info"
